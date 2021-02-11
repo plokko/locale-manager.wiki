@@ -2,7 +2,7 @@
 The **locale-manager** plugin allows to use the Laravel localization functions directly from Javascript.
 
 ## Configuration parameters
-
+The configuration setting in *locale-manager* config file that will affect this plugin are:
 - **allowed_locales** - string[] - List of allowed locales, default `['en']`
 - **expose_js_trans** - string|string[]- Name of the translation files or message to parse to Javascript, default '*'.
 Accepted values:
