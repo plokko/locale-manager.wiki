@@ -1,33 +1,68 @@
-# Laravel locale-manager
-Generates and manage Javascript Laravel localization and current locale
-
 ## Intro
-This project is divided in two main indipendent component:
+The **locale-manager** plugin allows the 
 
- - the ***locale-manager*** plugin that allows Laravel localization functions to be called from Javascript.
- - The ***PersistentLocale*** middleware that keep track of the user language preferences (via cookies, browser preferences, etc.).
+## Setup
 
+### Add locale files to the page
+To enable translation cache add the **@translation** blade directive in your head ***after*** you included your Javascript files.
+Note that the html tag lang attribute **must** be set correctly (as in example) to make this plugin work correctly.
 
-## Package installation
-Install with composer 
-
-`composer require plokko/locale-manager`
-
-Laravel >=5.5 should auto discover and register the required services.
-
-If you have laravel <5.5 you need to manually register the provider in your /config/app.php
 ```php
-<?php
-//...
-   'providers' => [
-                 //...
-                 //-- Add locale manager --//
-                 Plokko\LocaleManager\LocaleManagerServiceProvider::class,
-                 //...
-   ],
-//...
-```
-To edit configuration parameter publish it with
-`php artisan vendor:publish --provider="Plokko\LocaleManager\LocaleManagerServiceProvider" --tag="config"`
-then edit your *config\locale-manager.php* configuration file.
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+<!--....-->
+<!-- Javascript files -->
+<script src="{{ url(mix('/js/manifest.js')) }}" ></script>
+<script src="{{ url(mix('/js/vendor.js')) }}" ></script>
+<script src="{{ url(mix('/js/app.js')) }}" ></script>
 
+<!-- Load locales -->
+@locales
+<!--....-->
+</head>
+<!--....-->
+
+```
+
+### Add translation libraries to your Javascript
+To add localization support you must add the *Localization* library to your app and make it publicly accessible from the page
+```js
+//-- Javascript translations --//
+import Localization from '../../vendor/plokko/locale-manager/assets/js/Localization';
+
+window.Localization = new Localization();
+
+```
+Note that the public variable must be the same set in **locale-manager.js_class** config (ex: if you want to use it in *window.MyCustomTrans* *locale-manager.js_class* must be set to *'MyCustomTrans'*).
+
+Available Javascript methods:
+- `getLocale():string` - Return current page locale
+- `trans(key:string, replace?:Object = {}, locale?:string|null):any`- Similar to Laravel **trans**, return the translation for the given key
+- `trans_choice(key:string,count?:number = 1, replace?:Object = {},locale?:string|null ):any` - Similar to Laravel **trans_choice** plurarization function returns the translation for the given key and number of elements.
+For all this function locale parameter is optional and must be used only if the locale was loaded or the translation is loaded as a single file.
+
+Example usage:
+```js
+let currentLocale = Localization.getLocale();
+let test1 = Localization.trans('my.trans.id',{replace:'value'});
+let test2 = Localization.trans_choice('my.trans.id',2,{replace:'value'});
+```
+
+You can also add this function to all your Vue.js components via a mixin declaration in your app.js:
+```js
+// Vue trans mixin
+Vue.mixin({
+    methods:{
+        trans: window.Localization.trans ,
+        trans_choice: window.Localization.trans_choice ,
+    },
+    filters:{
+        trans:(s) => window.Localization.trans(s),
+    }
+});
+
+```
+
+### Generating the translation files
+Every time you add or edit your translation files or edit locale-manager config the translation cache must be regenerated via the `$php artisan locale-manager:generate` command.
