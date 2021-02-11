@@ -14,7 +14,7 @@ Accepted values:
 - **target_url** - string - Public url path to translation files, defaults to '/js/trans'
 - **messagefile_prefix** - string - Prefix for translation files (ex. 'trans' prefix for en locale will generate trans.en.js file), defaults to 'trans' 
 - **versioning** - boolean - If true will enable cache busting (similar to Laravel Mix versioning) for traslation files, defaults to true
-- **md5_cache** - boolean - If true will enable caching optimization for versioning, defaults to true
+- **versioning_cache** - boolean - If true will enable caching optimization for versioning, defaults to true
 - **js_class** - string - Name of the localization variable in the page, defaults to 'Localization'
 
 ## Setup
