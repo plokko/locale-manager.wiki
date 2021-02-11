@@ -32,4 +32,4 @@ To edit configuration parameter publish it with
 then edit your *config\locale-manager.php* configuration file.
 
 
-After the setup follow [Locale-manager](https://github.com/plokko/locale-manager/wiki/Locale-manager) or [https://github.com/plokko/locale-manager/wiki/PersistentLocale](https://github.com/plokko/locale-manager/wiki/PersistentLocale) pages for their setup.
+After the installation follow [Locale-manager](https://github.com/plokko/locale-manager/wiki/Locale-manager) or [https://github.com/plokko/locale-manager/wiki/PersistentLocale](https://github.com/plokko/locale-manager/wiki/PersistentLocale) pages for their setup.
