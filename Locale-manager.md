@@ -18,6 +18,7 @@ Accepted values:
 - **js_class** - string - Name of the localization variable in the page, defaults to 'Localization'
 
 ## Setup
+After you have installed the package you need to setup few things on Javascript and blade templates:
 
 ### Add locale files to the page
 To enable translation cache add the **@translation** blade directive in your head ***after*** you included your Javascript files.
