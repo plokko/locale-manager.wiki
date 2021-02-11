@@ -21,3 +21,7 @@ To enable the plugin just register the middleware by adding *\Plokko\LocaleManag
 ```
 
 ## Configuration
+
+- **allowed_locales** - string[] - List of allowed locales that the user can choose, default `['en']`
+- ***match_user_preferences*** - boolean -  Tries to match user's language preferences from Accept-Language headers, if disabled uses system default ignoring user preferences; defaults to true
+- ***locale_cookie_name*** - string -Cookie name where the current user locale preference is stored
