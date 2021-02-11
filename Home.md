@@ -31,3 +31,5 @@ To edit configuration parameter publish it with
 `php artisan vendor:publish --provider="Plokko\LocaleManager\LocaleManagerServiceProvider" --tag="config"`
 then edit your *config\locale-manager.php* configuration file.
 
+
+After the setup follow [Locale-manager](https://github.com/plokko/locale-manager/wiki/Locale-manager) or [https://github.com/plokko/locale-manager/wiki/PersistentLocale](https://github.com/plokko/locale-manager/wiki/PersistentLocale) pages for their setup.
