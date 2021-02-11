@@ -1,5 +1,21 @@
 ## Intro
-The **locale-manager** plugin allows the 
+The **locale-manager** plugin allows to use the Laravel localization functions directly from Javascript.
+
+## Configuration parameters
+
+- **allowed_locales** - string[] - List of allowed locales, default `['en']`
+- **expose_js_trans** - string|string[]- Name of the translation files or message to parse to Javascript, default '*'.
+Accepted values:
+  - '*' - all translation files will be visible from Javascript
+  - ['_translation-file-name_',] - Will expose to Javascript all the translation in said files, ex.: `['validation']`
+  - ['_translation-id_',] - Will expose to Javascript only the selected messages, ex.: `['validation.accepted','validation.between.numeric']`
+- **single_file** - boolean -  If true all the translation of all locales will be generated in a single file, if set to false will be generated a translation file for each locale to optimize loads (a user rarely switch language so loading all messages for all locales is not optimal); default true
+- **target_path** - string - Absolute path where the translation files will be generated, defaults to `public_path('js/trans')`
+- **target_url** - string - Public url path to translation files, defaults to '/js/trans'
+- **messagefile_prefix** - string - Prefix for translation files (ex. 'trans' prefix for en locale will generate trans.en.js file), defaults to 'trans' 
+- **versioning** - boolean - If true will enable cache busting (similar to Laravel Mix versioning) for traslation files, defaults to true
+- **md5_cache** - boolean - If true will enable caching optimization for versioning, defaults to true
+- **js_class** - string - Name of the localization variable in the page, defaults to 'Localization'
 
 ## Setup
 
